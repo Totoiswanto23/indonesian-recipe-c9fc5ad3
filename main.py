@@ -19,10 +19,16 @@ Ladle hot broth over vermicelli; top with chicken, sprouts, egg, spring onions, 
 
 
 def main() -> None:
+    length = len(RECIPE)
+    if not 1 <= length <= 1000:
+        raise ValueError(
+            f"Recipe length {length} characters is outside the allowed "
+            f"range of 1-1000 characters; fix RECIPE before writing."
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
-    print(f"Wrote /output/entry.txt ({len(RECIPE)} characters)")
+    print(f"Wrote /output/entry.txt ({length} characters)")
 
 
 if __name__ == "__main__":
